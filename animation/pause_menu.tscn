@@ -1,6 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://animation/pause_menu.gd" id="1_pause"]
+[ext_resource type="Texture2D" path="res://sprites/Pause_Label.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/Resume_Button.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/MainMenu_Button.png" id="4"]
+[ext_resource type="Shader" path="res://animation/blur.gdshader" id="5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("5")
+shader_parameter/blur = 6.0
+shader_parameter/dim = 0.35
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -14,9 +23,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
+material = SubResource("ShaderMaterial_blur")
 
 [node name="Center" type="CenterContainer" parent="."]
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -25,22 +35,27 @@ grow_vertical = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Center"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 0
 
-[node name="Title" type="Label" parent="Center/Buttons"]
+[node name="Title" type="TextureRect" parent="Center/Buttons"]
+custom_minimum_size = Vector2(256, 128)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Paused"
-horizontal_alignment = 1
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="ContinueButton" type="Button" parent="Center/Buttons"]
-custom_minimum_size = Vector2(200, 48)
+[node name="ResumeButton" type="TextureButton" parent="Center/Buttons"]
+custom_minimum_size = Vector2(256, 128)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Continue"
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="ExitButton" type="Button" parent="Center/Buttons"]
-custom_minimum_size = Vector2(200, 48)
+[node name="MainMenuButton" type="TextureButton" parent="Center/Buttons"]
+custom_minimum_size = Vector2(256, 128)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Exit"
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4")
+ignore_texture_size = true
+stretch_mode = 5
