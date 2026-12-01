@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dxmicdt6hecv" path="res://animation/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://b46q33hua3nvc" path="res://sprites/Main_Menu_BG.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://dedisdnmrcqn" path="res://sprites/start_button.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://ciddlrviei00a" path="res://sprites/options_button.png" id="4"]
-[ext_resource type="Texture2D" uid="uid://66fs7686axid" path="res://sprites/exit_button.png" id="5"]
+[ext_resource type="Texture2D" path="res://sprites/Start_Button.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/Options_Button.png" id="4"]
+[ext_resource type="Texture2D" path="res://sprites/Exit_button.png" id="5"]
 
-[node name="MainMenu" type="Control" unique_id=985621750]
+[node name="MainMenu" type="Control"]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,48 +16,45 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Background" type="TextureRect" parent="." unique_id=2069091707]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 texture = ExtResource("2")
 stretch_mode = 6
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1355501063]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 80.0
+offset_top = -192.0
+offset_right = 336.0
+offset_bottom = 192.0
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=385361720]
+[node name="StartButton" type="TextureButton" parent="Buttons"]
+custom_minimum_size = Vector2(256, 128)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(-2.145, 0)
-theme_override_constants/separation = 192
-
-[node name="StartButton" type="TextureButton" parent="Center/Buttons" unique_id=1480667918]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(-511.6, 0)
-offset_transform_scale = Vector2(5.75, 5.75)
-offset_transform_visual_only = false
+pivot_offset_ratio = Vector2(0, 0.5)
 texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 4
 
-[node name="OptionsButton" type="TextureButton" parent="Center/Buttons" unique_id=864245688]
+[node name="OptionsButton" type="TextureButton" parent="Buttons"]
+custom_minimum_size = Vector2(256, 128)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(-511.6, 0)
-offset_transform_scale = Vector2(5.75, 5.75)
-offset_transform_visual_only = false
+pivot_offset_ratio = Vector2(0, 0.5)
 texture_normal = ExtResource("4")
+ignore_texture_size = true
+stretch_mode = 4
 
-[node name="ExitButton" type="TextureButton" parent="Center/Buttons" unique_id=593121208]
+[node name="ExitButton" type="TextureButton" parent="Buttons"]
+custom_minimum_size = Vector2(256, 128)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(-511.6, 0)
-offset_transform_scale = Vector2(5.75, 5.75)
-offset_transform_visual_only = false
+pivot_offset_ratio = Vector2(0, 0.5)
 texture_normal = ExtResource("5")
+ignore_texture_size = true
+stretch_mode = 4
